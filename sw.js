@@ -6,7 +6,7 @@ const prefix = 'negu-savings-shell:' + scope + ':';
 const CACHE = prefix + VERSION;
 const url = path => new URL(path, scope).href;
 const APP = url('./index.html');
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'].map(url);
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './maskable-512.png'].map(url);
 const KNOWN = new Set(ASSETS);
 
 self.addEventListener('install', event => {
