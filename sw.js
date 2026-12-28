@@ -1,6 +1,6 @@
 'use strict';
 // Bump VERSION after changing the app shell so all cached assets update together.
-const VERSION = 'v3-five-plans-2027';
+const VERSION = 'v4-four-plans-2027';
 const scope = self.registration.scope;
 const prefix = 'negu-savings-shell:' + scope + ':';
 const CACHE = prefix + VERSION;
