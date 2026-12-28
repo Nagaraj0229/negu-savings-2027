@@ -7,12 +7,11 @@ A local-only static savings tracker, ready for GitHub Pages. No npm install, bui
 - Daily: ₹1 on January 1, increasing by ₹1/day to ₹365 on December 31 (₹66,795).
 - Weekly: ₹500 every Sunday, January 3 through December 26 (₹26,000).
 - Monthly: ₹2,000 after salary is credited (5th–10th), deadline the 10th (₹24,000).
-- SBI RD: ₹5,000 monthly on the 10th (₹60,000).
 - SBI FD: ₹5,000 on March, June, September and December 10 (₹20,000).
-- Total: ₹1,96,795, 445 contributions, 2027. Interest is excluded. The tracker records contributions, not account balances or withdrawals.
+- Total: ₹1,36,795, 433 contributions, 2027. Interest is excluded. The tracker records contributions, not account balances or withdrawals.
 
-## Upgrade the existing GitHub Pages app (V3)
-Your existing repository uses root-level icons. Replace the four files `index.html`, `sw.js`, `manifest.webmanifest`, and `README.md` on the main branch; keep the existing PNG icons and .nojekyll. Commit and push together. Export a backup first. After Pages deploys successfully, open the app online, wait briefly, then close and reopen. Do not uninstall or clear website data. The LocalStorage key and existing contribution IDs are retained. Old JSON/CSV backups are supported, including the old monthly due date. New RD and FD records are preserved if a legacy backup is imported. Re-export / replace your old calendar reminders.
+## Upgrade the existing GitHub Pages app (V4)
+Your existing repository uses root-level icons. Replace the four files `index.html`, `sw.js`, `manifest.webmanifest`, and `README.md` on the main branch; keep the existing PNG icons and .nojekyll. Commit and push together. Export a backup first. After Pages deploys successfully, open the app online, wait briefly, then close and reopen. Do not uninstall or clear website data. The LocalStorage key and existing contribution IDs are retained. Old JSON/CSV backups are supported, including the old monthly due date. V3 RD records are excluded from this version, including when importing a V3 backup. Existing daily, weekly, monthly and FD progress is retained; FD records are preserved if a three-plan legacy backup is imported. Export your V3 backup before updating if you want to keep your previous RD history separately. Re-export / replace your old calendar reminders.
 
 ## 1. Deploy for free
 
