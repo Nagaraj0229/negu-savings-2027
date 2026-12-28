@@ -7,11 +7,16 @@ A local-only static savings tracker, ready for GitHub Pages. No npm install, bui
 - Daily: ₹1 on January 1, increasing by ₹1/day to ₹365 on December 31 (₹66,795).
 - Weekly: ₹500 every Sunday, January 3 through December 26 (₹26,000).
 - Monthly: ₹2,000 after salary is credited (5th–10th), deadline the 10th (₹24,000).
-- Total: ₹1,16,795, 429 contributions, 2027.
+- SBI RD: ₹5,000 monthly on the 10th (₹60,000).
+- SBI FD: ₹5,000 on March, June, September and December 10 (₹20,000).
+- Total: ₹1,96,795, 445 contributions, 2027. Interest is excluded. The tracker records contributions, not account balances or withdrawals.
+
+## Upgrade the existing GitHub Pages app (V3)
+Your existing repository uses root-level icons. Replace the four files `index.html`, `sw.js`, `manifest.webmanifest`, and `README.md` on the main branch; keep the existing PNG icons and .nojekyll. Commit and push together. Export a backup first. After Pages deploys successfully, open the app online, wait briefly, then close and reopen. Do not uninstall or clear website data. The LocalStorage key and existing contribution IDs are retained. Old JSON/CSV backups are supported, including the old monthly due date. New RD and FD records are preserved if a legacy backup is imported. Re-export / replace your old calendar reminders.
 
 ## 1. Deploy for free
 
-GitHub Free supports Pages from a public repository. Create a new **public** repository named `negu-savings-2027`. Unzip the project and upload the **contents** of this folder into its root, including the icons folder and the hidden `.nojekyll` file. Do not upload any of your personal JSON or CSV backups.
+GitHub Free supports Pages from a public repository. Create a new **public** repository named `negu-savings-2027`. Unzip the project and upload the **contents** of this folder into its root, including the root-level PNG icons and the hidden `.nojekyll` file. Do not upload any of your personal JSON or CSV backups.
 
 Alternatively, from PowerShell or a terminal, open the extracted project folder, then run:
 
@@ -74,5 +79,5 @@ Open http://localhost:8080/ on your computer. To release a new version, update t
 - index.html: savings tracker and install help
 - manifest.webmanifest: PWA identity and app icon references
 - sw.js: versioned offline cache for only the app's own static files
-- icons/: PNG home screen, standard and maskable icons
+- Root-level PNG files: home screen, standard and maskable icons
 - .nojekyll: publish as static files
