@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#101824">
 <title>Negu Savings 2027</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Negu Savings">
@@ -28,7 +28,7 @@
 <header class="header"><div class="brand"><div class="logo" aria-hidden="true">N</div><div><h1>Negu Savings</h1><div class="sub">2027 savings challenge</div></div></div><div class="header-right"><span class="muted" id="storageStatus"><i class="status-dot"></i>Local storage</span><button class="small" id="jumpSettings">Settings & backup</button></div></header>
 <div id="storageWarning" class="banner hidden" role="alert"></div>
 <section class="card install-panel" aria-label="App installation and offline status">
-<img src="./icons/icon-192.png" alt="" width="46" height="46">
+<img src="./icon-192.png" alt="" width="46" height="46">
 <div class="install-copy"><strong id="installTitle">Install Negu Savings</strong><p id="offlineStatus" role="status">Preparing offline access…</p>
 <details id="installHelp"><summary>How to install on iPhone</summary><ol><li>Open this website in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Enable Open as Web App if shown, then tap Add.</li><li>Launch from your Home Screen while connected once, and wait for Offline ready.</li></ol><p>If migrating from the HTML app, import your saved JSON or CSV backup inside the installed app.</p></details>
 </div></section>
@@ -104,7 +104,7 @@ function exportCalendar(){const time=state.reminderTime.replace(':','')+'00', st
 function renderNotificationStatus(){const n=$('notificationStatus'), b=$('enableNotify');if(!('Notification' in window)||!window.isSecureContext){n.textContent='Browser alerts unavailable here. Use the calendar reminder export.';b.disabled=true;return}b.disabled=false;b.textContent=state.notifications?'Disable browser alerts':'Enable browser alerts';n.textContent=state.notifications&&Notification.permission==='granted'?'Browser alerts enabled while this page is open.':Notification.permission==='denied'?'Permission denied. Use calendar reminders or change browser settings.':'Browser alerts are off.'}
 async function toggleNotification(){if(state.notifications){state.notifications=false;save();renderNotificationStatus();return}try{const p=await Notification.requestPermission();state.notifications=p==='granted';save();renderNotificationStatus();checkReminder()}catch(e){toast('Browser alerts unavailable. Use calendar reminders.')}}
 let notifying=false;
-async function checkReminder(){const now=istDate();if(now!==today){today=now;render()}if(notifying||!state.notifications||!('Notification'in window)||Notification.permission!=='granted'||state.lastNotified===today)return;const p=istParts(), pending=(byDate.get(today)||[]).filter(e=>!isSaved(e));if(p.hour+':'+p.minute<state.reminderTime||!pending.length)return;notifying=true;const noticeDate=today;try{const title='Negu Savings: '+money(sum(pending))+' due today',options={body:'Transfer your savings, then check off the contributions in the app.'+(today.endsWith('-05')?' Salary window opens today: save ₹2,000 after salary is credited by the 10th.':'')};const registration='serviceWorker'in navigator?await navigator.serviceWorker.getRegistration():null;if(registration?.active&&typeof registration.showNotification==='function'){await registration.showNotification(title,{...options,tag:'negu-'+noticeDate,icon:'./icons/icon-192.png'})}else{new Notification(title,options)}state.lastNotified=noticeDate;save()}catch(e){state.notifications=false;save();renderNotificationStatus();toast('Notifications unavailable. Use calendar reminders.')}finally{notifying=false}}
+async function checkReminder(){const now=istDate();if(now!==today){today=now;render()}if(notifying||!state.notifications||!('Notification'in window)||Notification.permission!=='granted'||state.lastNotified===today)return;const p=istParts(), pending=(byDate.get(today)||[]).filter(e=>!isSaved(e));if(p.hour+':'+p.minute<state.reminderTime||!pending.length)return;notifying=true;const noticeDate=today;try{const title='Negu Savings: '+money(sum(pending))+' due today',options={body:'Transfer your savings, then check off the contributions in the app.'+(today.endsWith('-05')?' Salary window opens today: save ₹2,000 after salary is credited by the 10th.':'')};const registration='serviceWorker'in navigator?await navigator.serviceWorker.getRegistration():null;if(registration?.active&&typeof registration.showNotification==='function'){await registration.showNotification(title,{...options,tag:'negu-'+noticeDate,icon:'./icon-192.png'})}else{new Notification(title,options)}state.lastNotified=noticeDate;save()}catch(e){state.notifications=false;save();renderNotificationStatus();toast('Notifications unavailable. Use calendar reminders.')}finally{notifying=false}}
 document.addEventListener('change',e=>{if(e.target.matches('[data-entry]'))setEntry(e.target.dataset.entry,e.target.checked,e.target)});
 $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(b){selected=b.dataset.date;renderCalendar()}});
 function navigateMonth(delta){month=Math.max(0,Math.min(11,month+delta));selected=YEAR+'-'+pad(month+1)+'-01';renderCalendar()}
